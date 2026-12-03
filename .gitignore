@@ -1,0 +1,10 @@
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.sln.docstates
+.vscode/
+node_modules/
+.env
+appsettings.json

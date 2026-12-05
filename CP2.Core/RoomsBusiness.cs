@@ -59,13 +59,36 @@ public class RoomsBusiness(
         return (resultHash); // && resultApi);
     }
 
+
     public async Task<bool> SolutionIndexAsync(string code)
     {
-        // solucion aqui
-        var resultHash = Evaluate(0, code);
-        //var resultApi = await CallApiAsync("test", code);
-        return (resultHash);// && resultApi);
+        for (int a = 0; a < code.Length; a++)
+            for (int b = 0; b < code.Length; b++)
+                for (int c = 0; c < code.Length; c++)
+                    for (int d = 0; d < code.Length; d++)
+                        for (int e = 0; e < code.Length; e++)
+                            for (int f = 0; f < code.Length; f++)
+                                for (int g = 0; g < code.Length; g++)
+                                {
+                                    string temp = "";
+
+                                    temp += code[a];
+                                    temp += code[b];
+                                    temp += code[c];
+                                    temp += code[d];
+                                    temp += code[e];
+                                    temp += code[f];
+                                    temp += code[g];
+
+                                    if (Evaluate(0, temp))
+                                    {
+                                        return true;
+                                    }
+                                }
+
+        return false;
     }
+
 
     public async Task<bool> SolutionRoom1Async(int x)
     {        

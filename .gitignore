@@ -7,3 +7,9 @@ obj/
 .vscode/
 node_modules/
 .env
+
+# Configuraciones locales
+appsettings.Local.json
+
+# Configuración de los acertijos del profesor
+/CP2.Core/appsettings.json

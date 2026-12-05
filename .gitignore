@@ -7,4 +7,3 @@ obj/
 .vscode/
 node_modules/
 .env
-appsettings.json

@@ -2,6 +2,7 @@ using CP2.Architecture;
 using CP2.Architecture.Providers;
 using CP2.Data.Global;
 using System.Text.Json;
+using System.Text.Json;
 
 namespace CP2.Core;
 
@@ -60,7 +61,7 @@ public class RoomsBusiness(
     }
 
 
-    public async Task<bool> SolutionIndexAsync(string code)
+    public async Task<bool> SolutionIndexAsync(string code) //ROOM 0 
     {
         for (int a = 0; a < code.Length; a++)
             for (int b = 0; b < code.Length; b++)
@@ -89,7 +90,7 @@ public class RoomsBusiness(
         return false;
     }
 
-    public async Task<bool> SolutionRoom1Async(int code)
+    public async Task<bool> SolutionRoom1Async(int code) //ROOM 1
     {
         for (int x = 2; x <= 10; x++)
         {
@@ -104,7 +105,7 @@ public class RoomsBusiness(
         return false;
     }
 
-    public async Task<bool> SolutionRoom2Async(string code)
+    public async Task<bool> SolutionRoom2Async(string code) //ROOM 2 
     {
         string temp = code.Trim().ToUpper();
 
@@ -118,13 +119,40 @@ public class RoomsBusiness(
         return true; // Placeholder logic
     }
 
-    public async Task<bool> SolutionRoom4Async(string code)
+
+    public async Task<bool> SolutionRoom4Async(string code) //Room 4 
     {
-        // solucion aqui
-        return true; // Placeholder logic
+        await Task.CompletedTask;
+
+        try
+        {
+            using var doc = JsonDocument.Parse(code ?? string.Empty);
+
+            var words = doc.RootElement.GetProperty("foundWords").EnumerateArray()
+                .Select(w => new
+                {
+                    Word = (w.GetProperty("word").GetString() ?? string.Empty)
+                        .Trim().ToUpperInvariant().Replace("ENCAPSLAMIENTO", "ENCAPSULAMIENTO"),
+                    StartCol = (w.GetProperty("start").GetProperty("column").GetString() ?? string.Empty).Trim().ToUpperInvariant(),
+                    StartRow = w.GetProperty("start").GetProperty("row").GetInt32(),
+                    EndCol = (w.GetProperty("end").GetProperty("column").GetString() ?? string.Empty).Trim().ToUpperInvariant(),
+                    EndRow = w.GetProperty("end").GetProperty("row").GetInt32()
+                })
+                .OrderBy(w => w.Word, StringComparer.Ordinal)
+                .Select(w => $"{w.Word} {w.StartRow} {w.StartCol} {w.EndRow} {w.EndCol}");
+
+            var result = string.Join(",", words);
+
+            return Evaluate(4, result);
+        }
+        catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException or FormatException)
+        {
+            return false;
+        }
     }
 
-    public async Task<bool> SolutionRoom5Async()
+
+    public async Task<bool> SolutionRoom5Async() //ROOM 5
     {
         // solucion aqui
         return true; // Placeholder logic

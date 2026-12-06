@@ -104,13 +104,13 @@ public class RoomsBusiness(
         return false;
     }
 
-
-
     public async Task<bool> SolutionRoom2Async(string code)
     {
-        // solucion aqui
-        return true; // Placeholder logic
+        string temp = code.Trim().ToUpper();
+
+        return Evaluate(2, temp);
     }
+
 
     public async Task<bool> SolutionRoom3Async(string code)
     {

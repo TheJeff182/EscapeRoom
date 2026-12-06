@@ -89,15 +89,22 @@ public class RoomsBusiness(
         return false;
     }
 
+    public async Task<bool> SolutionRoom1Async(int code)
+    {
+        for (int x = 2; x <= 10; x++)
+        {
+            string temp = $"{x}{x * x}{3 * x}{x * x * x}";
 
-    public async Task<bool> SolutionRoom1Async(int x)
-    {        
-        // resuelven 
-        //var resultHash = Evaluate(1, x);
-        //var resultApi = await CallApiAsync("test", x);
-        //return (resultHash && resultApi);
-        return true;
+            if (Evaluate(1, temp))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
+
+
 
     public async Task<bool> SolutionRoom2Async(string code)
     {

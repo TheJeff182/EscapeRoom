@@ -1,5 +1,6 @@
 using CP2.Architecture;
 using CP2.Architecture.Providers;
+using CP2.COR;
 using CP2.Data.Global;
 using System.Text.Json;
 using System.Text.Json;
@@ -157,8 +158,19 @@ public class RoomsBusiness(
 
     public async Task<bool> SolutionRoom6Async(int num)
     {
-        // solucion aqui
-        return true; // Placeholder logic
+        await Task.CompletedTask;
+
+        double initialValue = 1;
+        IValueService service = new ValueService();
+
+        var chain = new MultiplyAHandler(service);
+        chain.SetNext(new MultiplyBHandler(service))
+             .SetNext(new MultiplyCHandler(service))
+             .SetNext(new FinalComparisonHandler(service));
+
+        double result = chain.Handle(initialValue);
+
+        return num == (int)result && Evaluate(6, $"{result}");
     }
 
     public async Task<bool> SolutionRoom7Async(string code)

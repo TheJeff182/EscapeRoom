@@ -106,7 +106,7 @@ public class RoomsBusiness(
     }
 
 
-    public async Task<bool> SolutionRoom3Async(string code) //Room 3
+    public async Task<bool> SolutionRoom3Async(string code)
     {
         var _hash = new SecureHashService("E4A1F9B7C32D8F64A9F1C0D3B7E2A6CC4F18B92ED0C4A7F1D3B89C6A5F2E1D44");
         var result = _hash.Hash(code);

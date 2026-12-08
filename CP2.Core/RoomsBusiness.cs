@@ -63,49 +63,42 @@ public class RoomsBusiness(
 
     public async Task<bool> SolutionIndexAsync(string code) //ROOM 0 
     {
-        for (int a = 0; a < code.Length; a++)
-            for (int b = 0; b < code.Length; b++)
-                for (int c = 0; c < code.Length; c++)
-                    for (int d = 0; d < code.Length; d++)
-                        for (int e = 0; e < code.Length; e++)
-                            for (int f = 0; f < code.Length; f++)
-                                for (int g = 0; g < code.Length; g++)
-                                {
-                                    string temp = "";
-
-                                    temp += code[a];
-                                    temp += code[b];
-                                    temp += code[c];
-                                    temp += code[d];
-                                    temp += code[e];
-                                    temp += code[f];
-                                    temp += code[g];
-
-                                    if (Evaluate(0, temp))
-                                    {
-                                        return true;
-                                    }
-                                }
-
-        return false;
-    }
-
-    public async Task<bool> SolutionRoom1Async(int code) //ROOM 1
-    {
-        for (int x = 2; x <= 10; x++)
+        /*var result = false;
+        for (int i = 0; i < code.Length; i++)
         {
-            string temp = $"{x}{x * x}{3 * x}{x * x * x}";
-
-            if (Evaluate(1, temp))
+            for (int j = 0; j < code.Length; j++)
             {
-                return true;
+                string combination = $"{code[i]}{code[j]}";
+                if (Evaluate(0, combination))
+                {
+                    result = true;
+                    break;
+                }
             }
+        }*/
+        var result = Evaluate(0, code);
+
+        return result;
+    }
+
+    public async Task<bool> SolutionRoom1Async(int x) //ROOM 1
+    {
+        string temp = $"{x}{x*x}{3 * x}{x*x*x}";
+        if (Evaluate(1, temp))
+        {
+            return true;
         }
+        /*for (int x = 2; x <= 10; x++)
+        {
+            string temp = $"{x}{x^2}{3 * x}{x^3}";
+
+            
+        }*/
 
         return false;
     }
 
-    public async Task<bool> SolutionRoom2Async(string code) //ROOM 2 
+    public async Task<bool> SolutionRoom2Async(string code) // Room 2 
     {
         string temp = code.Trim().ToUpper();
 
@@ -113,8 +106,12 @@ public class RoomsBusiness(
     }
 
 
-    public async Task<bool> SolutionRoom3Async(string code)
+    public async Task<bool> SolutionRoom3Async(string code) //Room 3
     {
+        var _hash = new SecureHashService("E4A1F9B7C32D8F64A9F1C0D3B7E2A6CC4F18B92ED0C4A7F1D3B89C6A5F2E1D44");
+        var result = _hash.Hash(code);
+        var validation = _hash.Validate("Alvaro Miranda", "s0+cAcAI8p+zqhoIZtVjRr+HSLnTHp6NVa5YmTw1Ie4=");
+        var final = Evaluate(3, result);
         // solucion aqui
         return true; // Placeholder logic
     }

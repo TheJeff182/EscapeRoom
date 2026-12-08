@@ -26,7 +26,7 @@ namespace CP2.Controllers
             // Room 0: if solved, unlock Room 1.
             var isSolved = await roomsBusiness.SolutionIndexAsync(code ?? string.Empty);
             MarkRoomAsSolved(0, isSolved);
-            if (isSolved)
+             if (isSolved)
             // if (!isSolved)
                 UnlockNextRoom(1);
 
@@ -51,8 +51,8 @@ namespace CP2.Controllers
                 return RedirectToAction("Room2");
 
             var isSolved = await roomsBusiness.SolutionRoom1Async(x);
-            // if (isSolved)
-            if (!isSolved)
+            if (isSolved)
+           // if (!isSolved)
             {
                 MarkRoomAsSolved(1, isSolved);
                 UnlockNextRoom(2);

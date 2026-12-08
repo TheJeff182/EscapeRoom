@@ -83,17 +83,17 @@ public class RoomsBusiness(
 
     public async Task<bool> SolutionRoom1Async(int x) //ROOM 1
     {
-        string temp = $"{x}{x*x}{3 * x}{x*x*x}";
-        if (Evaluate(1, temp))
-        {
-            return true;
-        }
-        /*for (int x = 2; x <= 10; x++)
-        {
-            string temp = $"{x}{x^2}{3 * x}{x^3}";
+        await Task.CompletedTask;
 
-            
-        }*/
+        for (int i = 2; i <= 10; i++)
+        {
+            string temp = $"{i}{i * i}{3 * i}{i * i * i}";
+            if (Evaluate(1, temp))
+            {
+                System.Diagnostics.Debug.WriteLine($"Room1 -> x = {i}, resultado = {temp}");
+                return x == i || x.ToString() == temp;
+            }
+        }
 
         return false;
     }

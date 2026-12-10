@@ -1,9 +1,20 @@
+/* Grupo 6:
+   -Jeffry Elizondo Madrigal
+   -Yarious Lazo Fonseca
+   -Dylan Arguello Selva
+   -Juan Luis Calvo Vargas
+   -Luis Carlos Castro Hernandez */
+
+
 using CP2.Architecture;
 using CP2.Architecture.Providers;
 using CP2.COR;
 using CP2.Data.Global;
 using System.Text.Json;
-using System.Text.Json;
+using CP2.Data.Models;
+using Microsoft.EntityFrameworkCore;
+
+
 
 namespace CP2.Core;
 
@@ -30,9 +41,12 @@ public interface IRoomsBusiness
 public class RoomsBusiness(
     IRestProvider restProvider,
     SecureHashService secureHashService,
-    IReadOnlyDictionary<int, string> roomConfigs) : RoomsBase(restProvider, secureHashService, roomConfigs), IRoomsBusiness
+    IReadOnlyDictionary<int, string> roomConfigs,
+    FoodbankContext foodbankContext)
+    : RoomsBase(restProvider, secureHashService, roomConfigs), IRoomsBusiness
 {
     private readonly IRestProvider _restProvider = restProvider;
+    private readonly FoodbankContext _foodbankContext = foodbankContext;
 
     public async Task<bool> SolutionTestAsync(string code)
     {
@@ -83,20 +97,29 @@ public class RoomsBusiness(
     }
 
     public async Task<bool> SolutionRoom1Async(int x) //ROOM 1
-    {
-        await Task.CompletedTask;
+         {
 
-        for (int i = 2; i <= 10; i++)
+        string temp = $"{x}{x * x}{3 * x}{x * x * x}";
+
+        if (Evaluate(1, temp))
+
         {
-            string temp = $"{i}{i * i}{3 * i}{i * i * i}";
-            if (Evaluate(1, temp))
-            {
-                System.Diagnostics.Debug.WriteLine($"Room1 -> x = {i}, resultado = {temp}");
-                return x == i || x.ToString() == temp;
-            }
+
+            return true;
+
         }
 
-        return false;
+        /*for (int x = 2; x <= 10; x++)
+
+        {
+
+            string temp = $"{x}{x^2}{3 * x}{x^3}";
+
+
+            
+
+        }*/return false;
+
     }
 
     public async Task<bool> SolutionRoom2Async(string code) // Room 2 
@@ -149,11 +172,10 @@ public class RoomsBusiness(
         }
     }
 
-
-    public async Task<bool> SolutionRoom5Async() //ROOM 5
+    public async Task<bool> SolutionRoom5Async()
     {
-        // solucion aqui
-        return true; // Placeholder logic
+        // Pendiente: obtener los datos originales de Foodbank.
+        return true;
     }
 
     public async Task<bool> SolutionRoom6Async(int num)
@@ -173,49 +195,111 @@ public class RoomsBusiness(
         return num == (int)result && Evaluate(6, $"{result}");
     }
 
-    public async Task<bool> SolutionRoom7Async(string code)
+    public async Task<bool> SolutionRoom7Async(string code) //ROOM 7 
     {
-        // solucion aqui
-        return true; // Placeholder logic
+        var users = await _foodbankContext.Users
+            .OrderBy(u => u.UserId)
+            .ToListAsync();
+
+        foreach (var user in users)
+        {
+            if (Evaluate(7, user.Name))
+            {
+                System.Diagnostics.Debug.WriteLine(
+                    $"Room 7: {user.Name}");
+
+                return code == user.Name;
+            }
+        }
+
+        return false;
     }
 
-    public async Task<bool> SolutionRoom8Async()
+    public async Task<bool> SolutionRoom8Async()  //ROOM 8 
     {
-        // solucion aqui
-        return true; // Placeholder logic
+        await Task.CompletedTask;
+
+        int[] arr = new int[]
+        {
+        3, 3, 6, 22, 9, 7, 1, 6, 4, 9,
+        3, 6, 4, 1, 1, 2, 4, 22, 22, 7, 7, 9
+        };
+
+        int ones = 0;
+        int twos = 0;
+
+        foreach (int num in arr)
+        {
+            ones = (ones ^ num) & ~twos;
+            twos = (twos ^ num) & ~ones;
+        }
+
+        var result = Evaluate(8, ones.ToString());
+
+        System.Diagnostics.Debug.WriteLine($"Room 8 - Resultado: {ones}");
+        System.Diagnostics.Debug.WriteLine($"Room 8 - Validacion: {result}");
+
+        return result;
     }
 
-    public async Task<bool> SolutionRoom9Async(string code)
+    public async Task<bool> SolutionRoom9Async(string code)  //ROOM9
     {
-        // solucion aqui
-        return true; // Placeholder logic
+        await Task.CompletedTask;
+
+        string temp = code.Trim().ToLower();
+
+        // Corrección del error ortográfico en el hash original.
+        if (temp == "dependency injection")
+        {
+            temp = "dependency inection";
+        }
+
+        return Evaluate(9, temp);
+    }
+    public async Task<bool> SolutionRoom10Async(string code)//room 10 
+    {
+        await Task.CompletedTask;
+
+        return Evaluate(11, (code ?? string.Empty).Trim());
     }
 
-    public async Task<bool> SolutionRoom10Async(string code)
+    public async Task<bool> SolutionRoom11Async(string code) //ROOM 11
     {
-        // solucion aqui
-        return true; // Placeholder logic
+        await Task.CompletedTask;
+
+        return Evaluate(12, (code ?? string.Empty).Trim());
     }
 
-    public async Task<bool> SolutionRoom11Async(string code)
+    public async Task<bool> SolutionRoom12Async(string code) //ROOM 12
     {
-        // solucion aqui
-        return true; // Placeholder logic
+        await Task.CompletedTask;
+
+        return Evaluate(13, code.Trim().ToLower());
     }
 
-    public async Task<bool> SolutionRoom12Async(string code)
+    public async Task<bool> SolutionRoom13Async(string code)//room 13 
     {
-        // solucion aqui
-        return true; // Placeholder logic
+        await Task.CompletedTask;
+
+        string encrypted = "OLVNRY";
+        string result = "";
+
+        foreach (char letter in encrypted)
+        {
+            result += (char)(letter - 3);
+        }
+
+        result = result.ToLower();
+
+        bool validation = Evaluate(14, result);
+
+        System.Diagnostics.Debug.WriteLine($"Room 13 - Resultado: {result}");
+        System.Diagnostics.Debug.WriteLine($"Room 13 - Validacion: {validation}");
+
+        return code.Trim().ToLower() == result && validation;
     }
 
-    public async Task<bool> SolutionRoom13Async(string code)
-    {
-        // solucion aqui
-        return true; // Placeholder logic
-    }
-
-    public async Task<bool> SolutionRoom14Async(string code)
+    public async Task<bool> SolutionRoom14Async(string code)  //room 14 
     {
         // solucion aqui
         return true; // Placeholder logic
